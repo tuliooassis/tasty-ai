@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#faf6ef" />
+		<title>TastyAI · Recipe finder</title>
+		<link rel="stylesheet" href="/style.css" />
+		<script type="module" src="/chat.js"></script>
+	</head>
+	<body>
+		<header class="topbar">
+			<a href="/" aria-label="TastyAI home" class="wordmark"
+				><span aria-hidden="true" class="mark">✳</span>Tasty<span>AI</span></a
+			>
+			<button type="button" class="reset" id="reset">
+				<span aria-hidden="true">＋</span> <span id="reset-label">New chat</span>
+			</button>
+		</header>
+		<main>
+			<section id="welcome" aria-labelledby="heading">
+				<div class="eyebrow">THE RECIPE FINDER</div>
+				<h1 id="heading">What sounds<br /><em>good today?</em></h1>
+				<p>Tell me what you’re in the mood for and we’ll find a recipe that fits.</p>
+				<div class="suggestions" aria-label="Example requests">
+					<button type="button">A quick dinner with chicken</button>
+					<button type="button" lang="es">Una cena italiana baja en carbohidratos</button>
+					<button type="button" lang="pt-BR">Algo vegetariano para o jantar</button>
+				</div>
+			</section>
+			<section id="messages" aria-label="Conversation" role="log" hidden></section>
+			<div class="dock">
+				<form id="composer">
+					<label for="message" class="visually-hidden" id="message-label">Message</label>
+					<textarea
+						id="message"
+						rows="1"
+						maxlength="1800"
+						required
+						placeholder="What would you like to cook?"
+					></textarea>
+					<button id="send" type="submit" aria-label="Send message">
+						<span aria-hidden="true">↑</span>
+					</button>
+				</form>
+				<p id="activity" role="status"></p>
+			</div>
+		</main>
+	</body>
+</html>
